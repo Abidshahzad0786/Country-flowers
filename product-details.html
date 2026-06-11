@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Country Flowers - Product Details</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Times New Roman', Times, serif; }
+  body { background-color: #ffffff; color: #000000; }
+  
+  /* Top Announcement Bar */
+  .top-bar { background-color: #111; color: #fff; text-align: center; padding: 10px; font-size: 11px; letter-spacing: 1.5px; font-family: Arial, sans-serif; }
+  
+  /* Centered Logo Header Style */
+  header {
+    position: relative;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    padding: 20px 4%;
+    background-color: #fff;
+    border-bottom: 1px solid #f5f5f5;
+    min-height: 80px;
+  }
+  .logo {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #000;
+    text-align: center;
+  }
+  .logo span { color: #c5a880; font-weight: normal; margin-left: 2px; }
+
+  /* Product Page Container */
+  .details-container { max-width: 1200px; margin: 30px auto; padding: 0 4%; display: grid; grid-template-columns: 1fr; gap: 40px; }
+  @media (min-width: 768px) {
+    .details-container { grid-template-columns: 1.1fr 0.9fr; }
+  }
+
+  /* Left Side: Image with Smart Bottom Crop */
+  .image-column { position: relative; width: 100%; height: 400px; overflow: hidden; background-color: #fbf6f0; border: 1px solid #eee; }
+  @media (min-width: 768px) {
+    .image-column { height: 600px; }
+  }
+  .large-image { width: 100%; height: 135%; object-fit: cover; object-position: center top; }
+
+  /* Right Side: Product Info */
+  .info-column { display: flex; flex-direction: column; gap: 15px; }
+  .brand-title { font-family: Arial, sans-serif; font-size: 14px; letter-spacing: 2px; color: #c5a880; text-transform: uppercase; font-weight: bold; }
+  .product-title { font-size: 28px; font-weight: normal; line-height: 1.2; text-transform: uppercase; }
+  .product-price { font-size: 22px; font-weight: bold; margin: 10px 0; font-family: Arial, sans-serif; }
+  
+  /* Size Selectors */
+  .size-label { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; color: #555; text-transform: uppercase; }
+  .size-row { display: flex; gap: 10px; margin-top: 5px; flex-wrap: wrap; }
+  .size-box { border: 1px solid #111; padding: 10px 15px; font-size: 11px; font-family: Arial, sans-serif; cursor: pointer; text-align: center; min-width: 60px; transition: 0.2s; }
+  .size-box.active { background-color: #000; color: #fff; }
+
+  /* Buttons */
+  .btn-row { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+  .btn-action { width: 100%; padding: 15px; font-size: 11px; font-family: Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; border: none; cursor: pointer; text-align: center; }
+  .btn-black { background-color: #000; color: #fff; }
+  .btn-outline { background-color: transparent; color: #111; border: 1px solid #111; }
+
+  /* Tabby Style */
+  .tabby-box { border: 1px solid #eee; padding: 12px; display: flex; justify-content: space-between; align-items: center; border-radius: 4px; background-color: #fafafa; font-family: Arial, sans-serif; font-size: 12px; }
+  .tabby-logo { color: #05ffd3; font-weight: bold; background: #000; padding: 3px 6px; border-radius: 3px; font-size: 10px; }
+
+  /* Details Accordeon text */
+  .accordion-section { border-top: 1px solid #eee; padding-top: 20px; margin-top: 10px; }
+  .acc-title { font-size: 14px; font-weight: bold; text-transform: uppercase; margin-bottom: 10px; letter-spacing: 1px; font-family: Arial, sans-serif; }
+  .acc-desc { font-size: 13px; line-height: 1.6; color: #444; margin-bottom: 15px; }
+  .highlights-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-family: Arial, sans-serif; font-size: 12px; color: #555; }
+  .highlights-list li::before { content: "• "; color: #c5a880; font-weight: bold; margin-right: 5px; }
+
+  /* Suggestion Section */
+  .related-section { max-width: 1200px; margin: 60px auto 40px; padding: 0 4%; border-top: 1px solid #eee; padding-top: 40px; }
+  .related-title { font-size: 20px; text-transform: uppercase; letter-spacing: 2px; text-align: center; margin-bottom: 30px; font-weight: normal; }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px; }
+  @media (min-width: 768px) {
+    .related-grid { grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  }
+  .rel-card { text-decoration: none; color: inherit; border: 1px solid #eee; padding-bottom: 15px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; background: #fff; }
+  .rel-img-container { width: 100%; height: 180px; overflow: hidden; background-color: #fbf6f0; }
+  @media (min-width: 768px) {
+    .rel-img-container { height: 280px; }
+  }
+  .rel-image { width: 100%; height: 135%; object-fit: cover; object-position: center top; }
+  .rel-name { font-family: Arial, sans-serif; font-size: 11px; margin-top: 10px; color: #555; text-transform: uppercase; }
+  .rel-price { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">REDEEM 10% OFF YOUR FIRST ORDER</div>
+
+<header>
+  <a href="index.html" class="logo">Country <span>Flowers</span></a>
+</header>
+
+<div class="details-container">
+  <div class="image-column">
+    <img id="p-image" src="" class="large-image" alt="Product Image">
+  </div>
+  
+  <div class="info-column">
+    <div class="brand-title">Country Flowers</div>
+    <h1 class="product-title" id="p-title">Product Name</h1>
+    <div class="product-price" id="p-price">€0.00</div>
+    
+    <div class="size-label">Select Height</div>
+    <div class="size-row" id="p-sizes">
+    </div>
+    
+    <div class="btn-row">
+      <button class="btn-action btn-black">Add To Cart</button>
+      <button class="btn-action btn-outline">Checkout</button>
+    </div>
+    
+    <div class="tabby-box">
+      <span>Split into 4 interest-free payments</span>
+      <span class="tabby-logo">tabby</span>
+    </div>
+    
+    <div class="accordion-section">
+      <div class="acc-title">Style Details</div>
+      <p class="acc-desc" id="p-desc">Description of the botanical decoration item goes here.</p>
+    </div>
+    
+    <div class="accordion-section">
+      <div class="acc-title">Composition</div>
+      <p class="acc-desc" id="p-composition">100% Lifelike, premium silk foliage, organic substrate.</p>
+    </div>
+    
+    <div class="accordion-section">
+      <div class="acc-title">Highlights</div>
+      <ul class="highlights-list" id="p-highlights">
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="related-section">
+  <h3 class="related-title">You May Also Like</h3>
+  <div class="related-grid" id="related-products">
+  </div>
+</div>
+
+<script>
+const setElText = (id, text) => {
+  const el = document.getElementById(id);
+  if (el) el.innerText = text;
+};
+const setElHtml = (id, html) => {
+  const el = document.getElementById(id);
+  if (el) el.innerHTML = html;
+};
+
+const productDatabase = {
+  // Flowers
+  "purple-hydrangea": { name: "Classic Purple Hydrangea", cat: "flowers", img: "WA0050", sz: ["40 cm"], pr: ["€8.50"] },
+  "blush-hydrangea": { name: "Blush Pink Hydrangea", cat: "flowers", img: "WA0051", sz: ["40 cm"], pr: ["€8.50"] },
+  "royal-blue-hydrangea": { name: "Royal Blue Hydrangea", cat: "flowers", img: "WA0055", sz: ["40 cm"], pr: ["€8.50"] },
+  "light-blue-hydrangea": { name: "Light Blue Hydrangea", cat: "flowers", img: "WA0057", sz: ["40 cm"], pr: ["€8.50"] },
+  "peach-rose": { name: "Peach Rose Stem", cat: "flowers", img: "WA0072", sz: ["60 cm"], pr: ["€3.00"] },
+  "orange-peony": { name: "Orange Peony Stem", cat: "flowers", img: "WA0073", sz: ["60 cm"], pr: ["€2.50"] },
+  "dandelion-globe": { name: "Dandelion Globe Stem", cat: "flowers", img: "WA0060", sz: ["60 cm"], pr: ["€2.00"] },
+  "cream-peony": { name: "Cream Peony Stem", cat: "flowers", img: "WA0062", sz: ["60 cm"], pr: ["€2.50"] },
+  "mauve-gladiolus": { name: "Tall Mauve Gladiolus", cat: "flowers", img: "WA0063", sz: ["70 cm"], pr: ["€3.00"] },
+  "pink-gladiolus": { name: "Tall Pink Gladiolus", cat: "flowers", img: "WA0064", sz: ["70 cm"], pr: ["€3.00"] },
+  "white-gladiolus": { name: "Tall White Gladiolus", cat: "flowers", img: "WA0065", sz: ["70 cm"], pr: ["€3.00"] },
+  "rust-gladiolus": { name: "Tall Rust Gladiolus", cat: "flowers", img: "WA0066", sz: ["70 cm"], pr: ["€3.00"] },
+  "globe-thistle": { name: "Cream White Globe Thistle", cat: "flowers", img: "WA0067", sz: ["60 cm"], pr: ["€2.00"] },
+  "autumn-gladiolus": { name: "Tall Gladiolus Autumn Stem", cat: "flowers", img: "WA0068", sz: ["70 cm"], pr: ["€3.00"] },
+  "orange-peony-stem": { name: "Orange Peony Stem", cat: "flowers", img: "WA0069", sz: ["60 cm"], pr: ["€2.50"] },
+  "purple-rose": { name: "Deep Purple Rose Stem", cat: "flowers", img: "WA0070", sz: ["60 cm"], pr: ["€3.00"] },
+  "peach-snapdragon": { name: "Deep Peach Snapdragon", cat: "flowers", img: "WA0071", sz: ["90 cm"], pr: ["€3.55"] },
+  "plum-peony": { name: "Plum Peony Rose", cat: "flowers", img: "WA0074", sz: ["60 cm"], pr: ["€2.50"] },
+  "dusty-peony": { name: "Dusty Pink Peony", cat: "flowers", img: "WA0075", sz: ["60 cm"], pr: ["€2.50"] },
+  "mauve-rose": { name: "Mauve Rose Stem", cat: "flowers", img: "WA0076", sz: ["60 cm"], pr: ["€3.00"] },
+  "cream-rose": { name: "Cream Rose Stem", cat: "flowers", img: "WA0077", sz: ["60 cm"], pr: ["€3.00"] },
+  "peach-snapdragon-tall": { name: "Tall Peach Snapdragon", cat: "flowers", img: "WA0078", sz: ["90 cm"], pr: ["€3.55"] },
+  "cream-snapdragon-tall": { name: "Tall Cream Snapdragon", cat: "flowers", img: "WA0079", sz: ["90 cm"], pr: ["€3.55"] },
+  "purple-thistle": { name: "Light Purple Globe Thistle", cat: "flowers", img: "WA0080", sz: ["60 cm"], pr: ["€2.00"] },
+  "autumn-thistle": { name: "Globe Thistle Autumn", cat: "flowers", img: "WA0081", sz: ["60 cm"], pr: ["€2.00"] },
+  "orange-thistle": { name: "Orange Globe Thistle", cat: "flowers", img: "WA0082", sz: ["60 cm"], pr: ["€2.00"] },
+  
+  // Plants
+  "calathea-stripes": { name: "Calathea Stripes Plant", cat: "plants", img: "WA0047", sz: ["110 cm", "140 cm", "160 cm", "170 cm"], pr: ["€49.00", "€58.00", "€73.00", "€90.00"] },
+  "monstera-medium": { name: "Monstera Medium Plant", cat: "plants", img: "WA0048", sz: ["120 cm"], pr: ["€45.00"] },
+  "monstera-compact": { name: "Monstera Compact Plant", cat: "plants", img: "WA0049", sz: ["70 cm"], pr: ["€23.00"] },
+  "monstera-variegated": { name: "Monstera Variegated Leaf", cat: "plants", img: "WA0058", sz: ["120 cm"], pr: ["€38.00"] },
+  "yucca-plant": { name: "Dracaena Yucca Plant", cat: "plants", img: "WA0083", sz: ["130 cm"], pr: ["€44.00"] },
+  "ficus-bushy": { name: "Ficus Bushy Plant", cat: "plants", img: "WA0084", sz: ["90 cm", "130 cm"], pr: ["€32.00", "€66.00"] },
+  "croton-plant": { name: "Croton Colorful Plant", cat: "plants", img: "WA0085", sz: ["100 cm"], pr: ["€49.00"] },
+  "dracaena-palm": { name: "Dracaena Palm Stem", cat: "plants", img: "WA0086", sz: ["130 cm"], pr: ["€51.00"] },
+  "dieffenbachia": { name: "Dieffenbachia Plant", cat: "plants", img: "WA0087", sz: ["100 cm"], pr: ["€32.00"] },
+
+  // Trees
+  "fan-palm": { name: "Fan Palm Tree", cat: "trees", img: "WA0053", sz: ["130 cm", "150 cm"], pr: ["€50.00", "€69.00"] },
+  "lady-palm": { name: "Broadleaf Lady Palm", cat: "trees", img: "WA0052", sz: ["130 cm"], pr: ["€40.00"] },
+  "fiddle-leaf": { name: "Fiddle Leaf Fig Tree", cat: "trees", img: "WA0054", sz: ["120 cm", "160 cm"], pr: ["€48.00", "€68.00"] },
+  "fig-tree": { name: "Fig Tree Wild Stem", cat: "trees", img: "WA0056", sz: ["150 cm"], pr: ["€65.00"] },
+  "dracaena-fragrans": { name: "Dracaena Fragrans Tree", cat: "trees", img: "WA0088", sz: ["140 cm", "160 cm"], pr: ["€75.00", "€120.00"] },
+  "rubber-tree": { name: "Variegated Rubber Tree", cat: "trees", img: "WA0089", sz: ["130 cm"], pr: ["€52.00"] },
+  "banana-tree": { name: "Banana Leaf Tree", cat: "trees", img: "WA0090", sz: ["130 cm"], pr: ["€47.00"] },
+  "sago-fern": { name: "Cycad Sago Fern Tree", cat: "trees", img: "WA0091", sz: ["90 cm"], pr: ["€43.00"] }
+};
+
+const hashId = window.location.hash.replace('#', '');
+const productId = hashId || "calathea-stripes"; 
+
+const product = productDatabase[productId] || productDatabase["calathea-stripes"];
+
+const fullImageName = "IMG-20260608-" + product.img + ".jpg";
+
+let descText = "", compText = "", fitText = "", colorText = "", styleText = "";
+
+if (product.cat === "flowers") {
+  descText = "Handcrafted " + product.name + " stem designed to add elegant natural color to any arrangement.";
+  compText = "Premium textured silk, polyester, and flexible wire stem.";
+  fitText = "Ideal for ceramic or glass tabletop vases.";
+  colorText = product.name.split(" ")[0] || "Natural";
+  styleText = "Elegant Single Stem Bloom";
+} else if (product.cat === "plants") {
+  descText = "The stunning " + product.name + " features vibrant leaves, bringing an organic and relaxing tropical feel to your interior.";
+  compText = "Premium lifelike polymer foliage, durable starter pot.";
+  fitText = "Perfect for shelves, desks, or living room corners.";
+  colorText = "Lush Green foliage";
+  styleText = "Indoor Houseplant";
+} else if (product.cat === "trees") {
+  descText = "The magnificent " + product.name + " stands tall with lifelike branches, making a dramatic design statement.";
+  compText = "Natural wood stalks, Laminated silk leaves, starter pot.";
+  fitText = "Excellent for lobbies, hallways, or spacious corners.";
+  colorText = "Deep Emerald Green";
+  styleText = "Modern Architectural Botanical";
+}
+
+const pImage = document.getElementById('p-image');
+if (pImage) {
+  pImage.src = fullImageName;
+}
+
+setElText('p-title', product.name);
+setElText('p-price', product.pr[0]);
+setElText('p-desc', descText);
+setElText('p-composition', compText);
+
+const sizeRow = document.getElementById('p-sizes');
+if (sizeRow) {
+  sizeRow.innerHTML = ""; 
+  product.sz.forEach((size, idx) => {
+    const box = document.createElement('div');
+    box.className = "size-box" + (idx === 0 ? " active" : "");
+    box.innerText = size;
+    box.onclick = () => {
+      document.querySelectorAll('.size-box').forEach(b => b.classList.remove('active'));
+      box.classList.add('active');
+      setElText('p-price', product.pr[idx]);
+    };
+    sizeRow.appendChild(box);
+  });
+}
+
+setElHtml('p-highlights', `
+  <li>Fitting: ${fitText}</li>
+  <li>Color: ${colorText}</li>
+  <li>Style: ${styleText}</li>
+`);
+
+const relatedGrid = document.getElementById('related-products');
+if (relatedGrid) {
+  relatedGrid.innerHTML = ""; 
+  let suggestionsCount = 0;
+  for (const key in productDatabase) {
+    if (key !== productId && productDatabase[key].cat === product.cat && suggestionsCount < 3) {
+      const rel = productDatabase[key];
+      const relCard = document.createElement('a');
+      relCard.href = `product-details.html#${key}`;
+      
+      relCard.onclick = (e) => {
+        e.preventDefault();
+        window.location.href = `product-details.html#${key}`;
+        window.location.reload();
+      };
+      
+      relCard.className = "rel-card";
+      
+      const relFullImageName = "IMG-20260608-" + rel.img + ".jpg";
+      
+      relCard.innerHTML = `
+        <div class="rel-img-container">
+          <img src="${relFullImageName}" class="rel-image">
+        </div>
+        <div class="rel-name">${rel.name}</div>
+        <div class="rel-price">${rel.pr[0]}</div>
+      `;
+      relatedGrid.appendChild(relCard);
+      suggestionsCount++;
+    }
+  }
+}
+</script>
+
+</body>
+</html>

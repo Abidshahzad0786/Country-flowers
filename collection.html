@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Country Flowers - Collection</title>
+<style>
+  /* Reset & Base Styles */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif;
+  }
+  body {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  /* Top Announcement Bar */
+  .top-bar {
+    background-color: #111;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Centered Logo Header Style */
+  header {
+    position: relative;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    padding: 20px 4%;
+    background-color: #fff;
+    border-bottom: 1px solid #f5f5f5;
+    min-height: 80px;
+  }
+  .logo {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #000;
+    text-align: center;
+  }
+  .logo span {
+    color: #c5a880; 
+    font-weight: normal;
+    margin-left: 2px;
+  }
+  .nav-icons {
+    position: absolute;
+    right: 4%;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .nav-icons svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #000;
+    stroke-width: 1.5;
+  }
+
+  /* Collection Header & Filter Buttons */
+  .collection-header {
+    text-align: center;
+    padding: 40px 4% 10px;
+    background-color: #fbf6f0;
+  }
+  .collection-header h2 {
+    font-size: 32px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+  }
+  .filter-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background-color: transparent;
+    border: 1px solid #111;
+    color: #111;
+    padding: 10px 24px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background-color: #111;
+    color: #fff;
+  }
+
+  /* Products Grid */
+  .products-grid {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 4% 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 20px;
+  }
+  @media (min-width: 768px) {
+    .products-grid {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+  }
+  
+  .product-card {
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    background: #fdfdfd;
+    text-align: center;
+    padding-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #eee;
+    transition: border-color 0.2s;
+  }
+  .product-card:hover {
+    border-color: #c5a880;
+  }
+  
+  .image-container {
+    position: relative;
+    background-color: #fbf6f0;
+    margin-bottom: 15px;
+    overflow: hidden; 
+    height: 240px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  @media (min-width: 768px) {
+    .image-container {
+      height: 360px;
+    }
+  }
+  .product-image {
+    width: 100%;
+    height: 135%; 
+    object-fit: cover;
+    object-position: center top; 
+  }
+  
+  .product-name {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin: 10px 10px 4px;
+    color: #666;
+  }
+  .product-price {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    color: #111;
+    margin-bottom: 10px;
+  }
+
+  /* Footer */
+  footer {
+    background-color: #111;
+    color: #fff;
+    padding: 40px 4% 20px;
+    font-family: Arial, sans-serif;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 30px;
+  }
+  .footer-col h4 {
+    font-size: 15px;
+    margin-bottom: 15px;
+  }
+  .footer-col p, .footer-col a {
+    color: #ccc;
+    text-decoration: none;
+    line-height: 1.8;
+    display: block;
+  }
+  .footer-bottom {
+    text-align: center;
+    font-size: 11px;
+    color: #666;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">REDEEM 10% OFF YOUR FIRST ORDER</div>
+
+<header>
+  <a href="index.html" class="logo">Country <span>Flowers</span></a>
+  <div class="nav-icons">
+    <svg viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round"/></svg>
+    <a href="collection.html">
+      <svg viewBox="0 0 24 24" style="cursor: pointer;"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-linecap="round"/></svg>
+    </a>
+    <span style="font-family:Arial; font-size:12px; margin-left:-15px; font-weight:bold;">(1)</span>
+  </div>
+</header>
+
+<div class="collection-header">
+  <h2>Our Collection</h2>
+  <div class="filter-tabs">
+    <button class="filter-btn active" onclick="filterItems('all', this)">All</button>
+    <button class="filter-btn" onclick="filterItems('flowers', this)">Flowers</button>
+    <button class="filter-btn" onclick="filterItems('plants', this)">Plants</button>
+    <button class="filter-btn" onclick="filterItems('trees', this)">Trees</button>
+  </div>
+</div>
+
+<section class="products-grid">
+
+  <!-- === FLOWERS === -->
+  <a href="product-details.html#purple-hydrangea" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0050.jpg" class="product-image"></div>
+    <div class="product-name">Classic Purple Hydrangea</div>
+    <div class="product-price">€8.50</div>
+  </a>
+
+  <a href="product-details.html#blush-hydrangea" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0051.jpg" class="product-image"></div>
+    <div class="product-name">Blush Pink Hydrangea</div>
+    <div class="product-price">€8.50</div>
+  </a>
+
+  <a href="product-details.html#royal-blue-hydrangea" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0055.jpg" class="product-image"></div>
+    <div class="product-name">Royal Blue Hydrangea</div>
+    <div class="product-price">€8.50</div>
+  </a>
+
+  <a href="product-details.html#light-blue-hydrangea" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0057.jpg" class="product-image"></div>
+    <div class="product-name">Light Blue Hydrangea</div>
+    <div class="product-price">€8.50</div>
+  </a>
+
+  <a href="product-details.html#peach-rose" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0072.jpg" class="product-image"></div>
+    <div class="product-name">Peach Rose Stem</div>
+    <div class="product-price">€3.00</div>
+  </a>
+
+  <a href="product-details.html#orange-peony" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0073.jpg" class="product-image"></div>
+    <div class="product-name">Orange Peony Stem</div>
+    <div class="product-price">€2.50</div>
+  </a>
+
+  <a href="product-details.html#dandelion-globe" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0060.jpg" class="product-image"></div>
+    <div class="product-name">Dandelion Globe Stem</div>
+    <div class="product-price">€2.00</div>
+  </a>
+
+  <a href="product-details.html#cream-peony" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0062.jpg" class="product-image"></div>
+    <div class="product-name">Cream Peony Stem</div>
+    <div class="product-price">€2.50</div>
+  </a>
+
+  <a href="product-details.html#mauve-gladiolus" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0063.jpg" class="product-image"></div>
+    <div class="product-name">Tall Mauve Gladiolus</div>
+    <div class="product-price">€3.00</div>
+  </a>
+
+  <a href="product-details.html#pink-gladiolus" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0064.jpg" class="product-image"></div>
+    <div class="product-name">Tall Pink Gladiolus</div>
+    <div class="product-price">€3.00</div>
+  </a>
+
+  <a href="product-details.html#white-gladiolus" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0065.jpg" class="product-image"></div>
+    <div class="product-name">Tall White Gladiolus</div>
+    <div class="product-price">€3.00</div>
+  </a>
+
+  <a href="product-details.html#rust-gladiolus" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0066.jpg" class="product-image"></div>
+    <div class="product-name">Tall Rust Gladiolus</div>
+    <div class="product-price">€3.00</div>
+  </a>
+
+  <a href="product-details.html#globe-thistle" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0067.jpg" class="product-image"></div>
+    <div class="product-name">Cream White Globe Thistle</div>
+    <div class="product-price">€2.00</div>
+  </a>
+
+  <a href="product-details.html#autumn-gladiolus" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0068.jpg" class="product-image"></div>
+    <div class="product-name">Tall Gladiolus Autumn Stem</div>
+    <div class="product-price">€3.00</div>
+  </a>
+
+  <a href="product-details.html#orange-peony-stem" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0069.jpg" class="product-image"></div>
+    <div class="product-name">Orange Peony Stem</div>
+    <div class="product-price">€2.50</div>
+  </a>
+
+  <a href="product-details.html#purple-rose" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0070.jpg" class="product-image"></div>
+    <div class="product-name">Deep Purple Rose Stem</div>
+    <div class="product-price">€3.00</div>
+  </a>
+
+  <a href="product-details.html#peach-snapdragon" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0071.jpg" class="product-image"></div>
+    <div class="product-name">Deep Peach Snapdragon</div>
+    <div class="product-price">€3.55</div>
+  </a>
+
+  <a href="product-details.html#plum-peony" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0074.jpg" class="product-image"></div>
+    <div class="product-name">Plum Peony Rose</div>
+    <div class="product-price">€2.50</div>
+  </a>
+
+  <a href="product-details.html#dusty-peony" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0075.jpg" class="product-image"></div>
+    <div class="product-name">Dusty Pink Peony</div>
+    <div class="product-price">€2.50</div>
+  </a>
+
+  <a href="product-details.html#mauve-rose" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0076.jpg" class="product-image"></div>
+    <div class="product-name">Mauve Rose Stem</div>
+    <div class="product-price">€3.00</div>
+  </a>
+
+  <a href="product-details.html#cream-rose" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0077.jpg" class="product-image"></div>
+    <div class="product-name">Cream Rose Stem</div>
+    <div class="product-price">€3.00</div>
+  </a>
+
+  <a href="product-details.html#peach-snapdragon-tall" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0078.jpg" class="product-image"></div>
+    <div class="product-name">Tall Peach Snapdragon</div>
+    <div class="product-price">€3.55</div>
+  </a>
+
+  <a href="product-details.html#cream-snapdragon-tall" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0079.jpg" class="product-image"></div>
+    <div class="product-name">Tall Cream Snapdragon</div>
+    <div class="product-price">€3.55</div>
+  </a>
+
+  <a href="product-details.html#purple-thistle" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0080.jpg" class="product-image"></div>
+    <div class="product-name">Light Purple Globe Thistle</div>
+    <div class="product-price">€2.00</div>
+  </a>
+
+  <a href="product-details.html#autumn-thistle" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0081.jpg" class="product-image"></div>
+    <div class="product-name">Globe Thistle Autumn</div>
+    <div class="product-price">€2.00</div>
+  </a>
+
+  <a href="product-details.html#orange-thistle" class="product-card" data-type="flowers">
+    <div class="image-container"><img src="IMG-20260608-WA0082.jpg" class="product-image"></div>
+    <div class="product-name">Orange Globe Thistle</div>
+    <div class="product-price">€2.00</div>
+  </a>
+
+  <!-- === PLANTS === -->
+  <a href="product-details.html#calathea-stripes" class="product-card" data-type="plants">
+    <div class="image-container"><img src="IMG-20260608-WA0047.jpg" class="product-image"></div>
+    <div class="product-name">Calathea Stripes Plant</div>
+    <div class="product-price">€49.00 - €90.00</div>
+  </a>
+
+  <a href="product-details.html#monstera-medium" class="product-card" data-type="plants">
+    <div class="image-container"><img src="IMG-20260608-WA0048.jpg" class="product-image"></div>
+    <div class="product-name">Monstera Medium Plant</div>
+    <div class="product-price">€45.00</div>
+  </a>
+
+  <a href="product-details.html#monstera-compact" class="product-card" data-type="plants">
+    <div class="image-container"><img src="IMG-20260608-WA0049.jpg" class="product-image"></div>
+    <div class="product-name">Monstera Compact Plant</div>
+    <div class="product-price">€23.00</div>
+  </a>
+
+  <a href="product-details.html#monstera-variegated" class="product-card" data-type="plants">
+    <div class="image-container"><img src="IMG-20260608-WA0058.jpg" class="product-image"></div>
+    <div class="product-name">Monstera Variegated Leaf</div>
+    <div class="product-price">€38.00</div>
+  </a>
+
+  <a href="product-details.html#yucca-plant" class="product-card" data-type="plants">
+    <div class="image-container"><img src="IMG-20260608-WA0083.jpg" class="product-image"></div>
+    <div class="product-name">Dracaena Yucca Plant</div>
+    <div class="product-price">€44.00</div>
+  </a>
+
+  <a href="product-details.html#ficus-bushy" class="product-card" data-type="plants">
+    <div class="image-container"><img src="IMG-20260608-WA0084.jpg" class="product-image"></div>
+    <div class="product-name">Ficus Bushy Plant</div>
+    <div class="product-price">€32.00 - €66.00</div>
+  </a>
+
+  <a href="product-details.html#croton-plant" class="product-card" data-type="plants">
+    <div class="image-container"><img src="IMG-20260608-WA0085.jpg" class="product-image"></div>
+    <div class="product-name">Croton Colorful Plant</div>
+    <div class="product-price">€49.00</div>
+  </a>
+
+  <a href="product-details.html#dracaena-palm" class="product-card" data-type="plants">
+    <div class="image-container"><img src="IMG-20260608-WA0086.jpg" class="product-image"></div>
+    <div class="product-name">Dracaena Palm Stem</div>
+    <div class="product-price">€51.00</div>
+  </a>
+
+  <a href="product-details.html#dieffenbachia" class="product-card" data-type="plants">
+    <div class="image-container"><img src="IMG-20260608-WA0087.jpg" class="product-image"></div>
+    <div class="product-name">Dieffenbachia Plant</div>
+    <div class="product-price">€32.00</div>
+  </a>
+
+  <!-- === TREES === -->
+  <a href="product-details.html#fan-palm" class="product-card" data-type="trees">
+    <div class="image-container"><img src="IMG-20260608-WA0053.jpg" class="product-image"></div>
+    <div class="product-name">Fan Palm Tree</div>
+    <div class="product-price">€50.00 - €69.00</div>
+  </a>
+
+  <a href="product-details.html#lady-palm" class="product-card" data-type="trees">
+    <div class="image-container"><img src="IMG-20260608-WA0052.jpg" class="product-image"></div>
+    <div class="product-name">Broadleaf Lady Palm</div>
+    <div class="product-price">€40.00</div>
+  </a>
+
+  <a href="product-details.html#fiddle-leaf" class="product-card" data-type="trees">
+    <div class="image-container"><img src="IMG-20260608-WA0054.jpg" class="product-image"></div>
+    <div class="product-name">Fiddle Leaf Fig Tree</div>
+    <div class="product-price">€48.00 - €68.00</div>
+  </a>
+
+  <a href="product-details.html#fig-tree" class="product-card" data-type="trees">
+    <div class="image-container"><img src="IMG-20260608-WA0056.jpg" class="product-image"></div>
+    <div class="product-name">Fig Tree Wild Stem</div>
+    <div class="product-price">€65.00</div>
+  </a>
+
+  <a href="product-details.html#dracaena-fragrans" class="product-card" data-type="trees">
+    <div class="image-container"><img src="IMG-20260608-WA0088.jpg" class="product-image"></div>
+    <div class="product-name">Dracaena Fragrans Tree</div>
+    <div class="product-price">€75.00 - €120.00</div>
+  </a>
+
+  <a href="product-details.html#rubber-tree" class="product-card" data-type="trees">
+    <div class="image-container"><img src="IMG-20260608-WA0089.jpg" class="product-image"></div>
+    <div class="product-name">Variegated Rubber Tree</div>
+    <div class="product-price">€52.00</div>
+  </a>
+
+  <a href="product-details.html#banana-tree" class="product-card" data-type="trees">
+    <div class="image-container"><img src="IMG-20260608-WA0090.jpg" class="product-image"></div>
+    <div class="product-name">Banana Leaf Tree</div>
+    <div class="product-price">€47.00</div>
+  </a>
+
+  <a href="product-details.html#sago-fern" class="product-card" data-type="trees">
+    <div class="image-container"><img src="IMG-20260608-WA0091.jpg" class="product-image"></div>
+    <div class="product-name">Cycad Sago Fern Tree</div>
+    <div class="product-price">€43.00</div>
+  </a>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Country Flowers</h4>
+      <p>Country Mowers</p>
+      <p>Malta info</p>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Service</h4>
+      <a href="mailto:email@countryflowers">email@countryflowers</a>
+      <p>+205 556 3970</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Country Flowers
+  </div>
+</footer>
+
+<script>
+function filterItems(category, btn) {
+  const buttons = document.querySelectorAll('.filter-btn');
+  buttons.forEach(b => b.classList.remove('active'));
+  
+  btn.classList.add('active');
+
+  const items = document.querySelectorAll('.product-card');
+  items.forEach(item => {
+    const itemType = item.getAttribute('data-type');
+    if (category === 'all' || itemType === category) {
+      item.style.setProperty('display', 'flex', 'important');
+    } else {
+      item.style.setProperty('display', 'none', 'important');
+    }
+  });
+}
+</script>
+
+</body>
+</html>

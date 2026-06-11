@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Country Flowers</title>
+<style>
+  /* Reset & Base Styles */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif;
+  }
+  body {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  /* Top Announcement Bar */
+  .top-bar {
+    background-color: #111;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-family: Arial, sans-serif;
+  }
+
+  /* Centered Logo Header Style */
+  header {
+    position: relative;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    padding: 20px 4%;
+    background-color: #fff;
+    border-bottom: 1px solid #f5f5f5;
+    min-height: 80px;
+  }
+  .logo {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #000;
+    text-align: center;
+  }
+  .logo span {
+    color: #c5a880; 
+    font-weight: normal;
+    margin-left: 2px;
+  }
+  .nav-icons {
+    position: absolute;
+    right: 4%; 
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .nav-icons svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #000;
+    stroke-width: 1.5;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    width: 100%;
+    background-color: #f5f5f5;
+  }
+  .hero img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+  .hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(20px, 4.5vw, 56px);
+    font-weight: normal;
+    letter-spacing: 3px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+  }
+  .btn-black {
+    display: inline-block;
+    background-color: #000;
+    color: #fff;
+    padding: 12px 28px;
+    border: none;
+    font-size: 11px;
+    font-family: Arial, sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  /* Section Title */
+  .section-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin: 50px 0 30px;
+    text-transform: uppercase;
+  }
+
+  /* Products Grid */
+  .products-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 4% 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+  }
+  @media (min-width: 768px) {
+    .products-grid {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+  }
+  .product-card {
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    background: #fdfdfd;
+    text-align: center;
+    padding-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #eee;
+  }
+  .product-card.bordered {
+    border: 1px solid #777;
+  }
+  
+  /* Smart Image Crop Container */
+  .image-container {
+    position: relative;
+    background-color: #fbf6f0;
+    margin-bottom: 15px;
+    overflow: hidden; 
+    height: 240px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  @media (min-width: 768px) {
+    .image-container {
+      height: 360px;
+    }
+  }
+  .product-image {
+    width: 100%;
+    height: 135%; 
+    object-fit: cover;
+    object-position: center top; 
+  }
+
+  .wishlist-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #fff;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 2;
+  }
+  .wishlist-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: #000;
+    stroke-width: 1.5;
+  }
+  .badge-tag {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #fbf3eb;
+    color: #333;
+    font-size: 11px;
+    padding: 6px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    z-index: 2;
+  }
+
+  /* Chips */
+  .chips-container {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    z-index: 2;
+  }
+  .chips-label {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    color: #000;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 2px 4px;
+    border-radius: 3px;
+  }
+  .chips-row {
+    display: flex;
+    gap: 6px;
+  }
+  .chip {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 3px 8px;
+    font-size: 9px;
+    font-family: Arial, sans-serif;
+    border-radius: 4px;
+  }
+  .chip.black {
+    background: #000;
+    color: #fff;
+  }
+
+  .product-name {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 10px 10px 6px;
+    color: #111;
+  }
+  .product-price {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: #111;
+    margin-bottom: 10px;
+  }
+
+  /* Consultation Banner */
+  .consultation-banner {
+    max-width: 1200px;
+    margin: 40px auto 60px;
+    border: 1px solid #222;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: #fbf6f0;
+  }
+  @media (max-width: 768px) {
+    .consultation-banner {
+      grid-template-columns: 1fr;
+    }
+  }
+  .consult-img-side {
+    position: relative;
+    height: 340px;
+  }
+  .consult-img-side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .consult-img-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(17, 17, 17, 0.85);
+    color: #fff;
+    text-align: center;
+    padding: 12px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    font-family: Arial, sans-serif;
+    text-transform: uppercase;
+  }
+  .consult-text-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+  }
+  .consult-text-side h3 {
+    font-size: 32px;
+    font-weight: normal;
+    margin-bottom: 20px;
+    color: #111;
+    line-height: 1.3;
+  }
+
+  /* Footer */
+  footer {
+    background-color: #111;
+    color: #fff;
+    padding: 40px 4% 20px;
+    font-family: Arial, sans-serif;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 30px;
+  }
+  .footer-col h4 {
+    font-size: 15px;
+    margin-bottom: 15px;
+  }
+  .footer-col p, .footer-col a {
+    color: #ccc;
+    text-decoration: none;
+    line-height: 1.8;
+    display: block;
+  }
+  .footer-bottom {
+    text-align: center;
+    font-size: 11px;
+    color: #666;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  REDEEM 10% OFF YOUR FIRST ORDER – SUBSCRIBE TO OUR NEWSLETTER
+</div>
+
+<header>
+  <a href="index.html" class="logo">Country <span>Flowers</span></a>
+  <div class="nav-icons">
+    <svg viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round"/></svg>
+    <a href="collection.html" style="cursor: pointer;">
+      <svg viewBox="0 0 24 24"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" stroke-linecap="round"/></svg>
+    </a>
+    <span style="font-family:Arial; font-size:12px; margin-left:-15px; font-weight:bold;">(1)</span>
+  </div>
+</header>
+
+<div id="home-view">
+  <section class="hero">
+    <img src="1781031547633.png" alt="Main Banner">
+    <div class="hero-content">
+      <h1>Lifelike Beauty<br>For Every Season.</h1>
+      <a class="btn-black" href="collection.html">Shop Our Collection</a>
+    </div>
+  </section>
+
+  <div class="section-title">New Arrivals</div>
+  <section class="products-grid">
+    <a href="product-details.html#royal-blue-hydrangea" class="product-card bordered">
+      <div class="image-container">
+        <img src="IMG-20260608-WA0055.jpg" class="product-image">
+        <div class="wishlist-icon"><svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round"/></svg></div>
+        <div class="badge-tag">Realistic stems</div>
+      </div>
+      <div class="product-name">Premium Royal Blue Hydrangea Bouquet</div>
+      <div class="product-price">€29.00</div>
+    </a>
+
+    <a href="product-details.html#fiddle-leaf" class="product-card">
+      <div class="image-container">
+        <img src="IMG-20260608-WA0054.jpg" class="product-image">
+        <div class="wishlist-icon"><svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round"/></svg></div>
+        <div class="chips-container">
+          <div class="chips-label">Multi-sized selection chips</div>
+          <div class="chips-row">
+            <div class="chip black">120cm<br><b>€48</b></div>
+            <div class="chip">160cm<br><b>€68</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-name">Fiddle Leaf Fig Tree</div>
+      <div class="product-price">€48.00 - €68.00</div>
+    </a>
+
+    <a href="product-details.html#lady-palm" class="product-card">
+      <div class="image-container">
+        <img src="IMG-20260608-WA0052.jpg" class="product-image">
+        <div class="wishlist-icon"><svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="product-name">Broadleaf Lady Palm</div>
+      <div class="product-price">€40.00</div>
+    </a>
+  </section>
+
+  <section style="padding: 0 4%;">
+    <div class="consultation-banner">
+      <div class="consult-img-side">
+        <img src="wedding-arch.jpg" alt="Design Showroom">
+        <div class="consult-img-bar">Book a Design Consultation</div>
+      </div>
+      <div class="consult-text-side">
+        <h3>Book Your Décor<br>Consultation</h3>
+        <button class="btn-black" style="margin-top: 15px;">Book Appointment</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Country Flowers</h4>
+      <p>Country Mowers</p>
+      <p>Malta info</p>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Service</h4>
+      <a href="mailto:email@countryflowers">email@countryflowers</a>
+      <p>+205 556 3970</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Country Flowers
+  </div>
+</footer>
+
+</body>
+</html>
